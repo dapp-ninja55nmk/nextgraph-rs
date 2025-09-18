@@ -11,7 +11,7 @@ export const testShapeSchema: Schema = {
     predicates: [
       {
         type: "literal",
-        literalValue: ["TestObject"],
+        literalValue: ["http://example.org/TestObject"],
         maxCardinality: 1,
         minCardinality: 1,
         predicateUri: "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
@@ -48,7 +48,7 @@ export const testShapeSchema: Schema = {
       },
       {
         type: "nested",
-        nestedSchema:
+        nestedShape:
           "http://example.org/TestObject||http://example.org/objectValue",
         maxCardinality: 1,
         minCardinality: 1,
@@ -57,7 +57,7 @@ export const testShapeSchema: Schema = {
       },
       {
         type: "nested",
-        nestedSchema:
+        nestedShape:
           "http://example.org/TestObject||http://example.org/anotherObject",
         maxCardinality: -1,
         minCardinality: 0,
@@ -65,11 +65,27 @@ export const testShapeSchema: Schema = {
         readablePredicate: "anotherObject",
       },
       {
-        type: "string",
+        type: "eitherOf",
+        eitherOf: [
+          {
+            type: "string",
+          },
+          {
+            type: "number",
+          },
+        ],
         maxCardinality: 1,
         minCardinality: 1,
         predicateUri: "http://example.org/numOrStr",
         readablePredicate: "numOrStr",
+      },
+      {
+        type: "literal",
+        literalValue: ["lit1", "lit2"],
+        maxCardinality: 1,
+        minCardinality: 1,
+        predicateUri: "http://example.org/lit1Or2",
+        readablePredicate: "lit1Or2",
       },
     ],
   },
