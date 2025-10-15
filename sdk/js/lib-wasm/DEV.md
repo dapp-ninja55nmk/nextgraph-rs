@@ -1,6 +1,4 @@
-# lib-wasm
-
-JS/WASM crate containing the SDK of NextGraph
+# WASM module
 
 ## NextGraph
 
@@ -10,33 +8,6 @@ JS/WASM crate containing the SDK of NextGraph
 >
 > More info here [https://nextgraph.org](https://nextgraph.org)
 
-## JS/WASM module
-
-This crate is composed of
-
-- the npm package `lib-wasm` which is the SDK
-- an example of web app using the vite bundler `example-webapp-vite`
-- an example of React web app `app-react`
-- an example of node-js app `app-node`
-- `index.html` an example of vanilla JS usage of the SDK
-
-## Support
-
-Documentation can be found here [https://docs.nextgraph.org](https://docs.nextgraph.org)
-
-And our community forum where you can ask questions is here [https://forum.nextgraph.org](https://forum.nextgraph.org)
-
-## For developers
-
-Read our [getting started guide](https://docs.nextgraph.org/en/getting-started/).
-
-```
-// for nodejs
-npm i nextgraph
-// or for browser
-npm i nextgraphweb
-```
-
 ## For contributors
 
 First of all, run:
@@ -45,8 +16,6 @@ First of all, run:
 cargo install cargo-run-script
 ```
 
-We recommend contributors to use the production build, as the creation and opening of wallets is very slow in the dev build.
-Only use the dev build when debugging the sdk. see the next chapter for the production build.
 Please note that the dev and prod builds share the same output folder, they thus override each other.
 When building the app, be sure to have the production build of the SDK in the output folder.
 
@@ -77,45 +46,15 @@ wasm-pack test --chrome --headless
 
 ```
 cargo run-script app
-tar --exclude .DS_Store -zcvf pkg.tar.gz pkg
 cargo run-script node
 cargo run-script web
-```
-
-## Publishing to npm
-
-```
-cargo run-script node
-cd pkg-node
-npm login --auth-type legacy
-npm publish --auth-type legacy
-```
-
-### Example Plain JS web app (with Vite)
-
-see [README here](example-webapp-vite/README.md)
-
-### Example React web app
-
-```
-cd ../app-react
-npm run dev
-```
-
-This URL will open automatically in browser : [http://localhost:8080](http://localhost:8080)
-
-### Example NodeJS app
-
-```
-cd ../app-node
-npm run start
 ```
 
 ### Contributions license
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you shall be dual licensed as below, without any
-additional terms or conditions.s
+additional terms or conditions.
 
 ## License
 
