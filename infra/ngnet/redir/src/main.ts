@@ -8,7 +8,7 @@
 // according to those terms.
 
 import "./app.postcss";
-import "../../../common/src/styles.css";
+import "../../../../app/ui-common/src/styles.css";
 import { link, push } from "svelte-spa-router";
 import App from "./App.svelte";
 import { fromWritablePort, RemoteReadableStream } from 'remote-web-streams';

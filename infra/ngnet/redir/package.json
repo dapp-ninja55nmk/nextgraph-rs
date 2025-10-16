@@ -1,12 +1,12 @@
 {
-  "name": "@ng-org/net-redir",
+  "name": "@ng-org/ngnet-redir",
   "private": true,
   "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "cd ../wasm-tools && cargo run-script app && cd ../net-auth && vite build --base=./ && shx rm -rf ./dist/assets",
-    "builddev": "cd ../wasm-tools && cargo run-script app && cd ../net-auth && cross-env NG_DEV=1 vite build --base=./ && shx rm -rf ./dist/assets && shx mkdir -p ../../../app/nextgraph/public_dev && cp ./dist/index.html ../../../app/nextrgaph/public_dev/redir.html",
+    "build": "vite build --base=./ && shx rm -rf ./dist/assets",
+    "builddev": "cross-env NG_DEV=1 vite build --base=./ && shx rm -rf ./dist/assets && shx mkdir -p ../../../app/nextgraph/public_dev && cp ./dist/index.html ../../../app/nextrgaph/public_dev/redir.html",
     "preview": "vite preview"
   },
   "dependencies": {

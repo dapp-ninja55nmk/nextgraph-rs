@@ -31,7 +31,7 @@
     WalletLoginQr,
     WalletLoginTextCode
   } from "@ng-org/ui-common/routes";
-  import { Bowser } from "../../../ng-sdk-js/js/bowser.js"; 
+  import { Bowser } from "../../../../sdk/js/lib-wasm/jsland/bowser.js"; 
 
   import Home from "./routes/Home.svelte";
 
